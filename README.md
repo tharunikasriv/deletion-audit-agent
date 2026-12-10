@@ -31,10 +31,38 @@ Your solution must:
 - Generate one prediction row for every request in `dataset/deletion_requests.csv`
 - Write the final predictions to `output.csv` in the repository root
 
-Run the starter Python entry point with:
+### Environment & Dependencies
+
+This solution is implemented entirely with Python 3.10+ standard libraries (`csv`, `json`, `sqlite3`, `re`, `os`, `sys`, `datetime`, `argparse`, `typing`, `zlib`). No third-party dependencies or `pip install` commands are needed.
+
+### Running the Solution
+
+To run the audit pipeline on the 518 evaluation requests and generate root `output.csv`:
 
 ```bash
 python3 code/main.py
+# or explicitly:
+python3 code/main.py --input dataset/deletion_requests.csv --output output.csv
+```
+
+### Reproducing Evaluation
+
+To validate predictions against `dataset/sample_output.csv`:
+
+```bash
+python3 code/main.py --input dataset/sample_deletion_requests.csv --output sample_prediction.csv --validate dataset/sample_output.csv
+# or:
+python3 code/evaluation/main.py
+```
+
+### Running Test Suites
+
+To execute the unit and regression test suites:
+
+```bash
+python3 code/test_identity.py
+python3 code/test_evidence.py
+python3 code/test_planner.py
 ```
 
 The blank template at `dataset/output.csv` is provided as a reference. Your final generated file for submission must be the root-level `output.csv`.
